@@ -1,0 +1,7 @@
+.notes{
+    
+   input, label, button{
+       display: block;
+       margin: 10px;
+   }
+}
