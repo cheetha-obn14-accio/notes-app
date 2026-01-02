@@ -1,6 +1,10 @@
 import React,{useState,useEffect} from "react";
 import axios from "axios";
 
+// import { API_URL } from "../data";
+
+const API_URL = import.meta.env.VITE_API_URL
+
 const NotesDisplay = ({setNotesArr, notesArr})=>{
 
     
@@ -9,7 +13,7 @@ const NotesDisplay = ({setNotesArr, notesArr})=>{
     useEffect(()=>{
 
         // console.log("helloooooo")
-       axios.get("http://localhost:5047/notes")
+       axios.get(`${API_URL}/notes`)
        .then(res => setNotesArr(res.data.data) )
        .catch(err => console.log(err))
     },[])

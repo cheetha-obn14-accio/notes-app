@@ -2,6 +2,7 @@ import React,{useState} from "react";
 import axios from "axios"
 
 
+const API_URL = import.meta.env.VITE_API_URL
 const NotesForm = ({setNotesArr}) =>{
 
     const [notesObj, setNotesObj] = useState(()=>{
@@ -24,7 +25,7 @@ const NotesForm = ({setNotesArr}) =>{
         //  console.log(notesObj)
         // saves notes in backend
 
-        const response = await axios.post("http://localhost:5047/add-notes",{ title,text,color })
+        const response = await axios.post(`${API_URL}/add-notes`,{ title,text,color })
         const notesData = response.data.data
 
        setNotesArr(notesData)
